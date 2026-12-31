@@ -1,0 +1,16 @@
+node_modules
+dist
+public/data
+.env
+.data
+chapters
+chapters_clean
+lectures
+lectures_clean
+practicals
+practicals_clean
+courses
+courses_clean
+*.log
+.DS_Store
+Thumbs.db

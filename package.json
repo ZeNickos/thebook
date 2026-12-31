@@ -1,0 +1,45 @@
+{
+  "name": "the-book-study-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost university psychology & statistics learning book generator connected to NotebookLM (Gemini Notebook API), Google Drive, and free-tier Gemini API.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.mjs",
+    "client": "vite",
+    "build": "vite build",
+    "export-static": "node scripts/exportStaticData.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "clean-chapters": "node scripts/extractChapters.mjs",
+    "clean-lectures": "node scripts/extractLectures.mjs",
+    "clean-practicals": "node scripts/extractPracticals.mjs",
+    "clean-philpsy": "node scripts/extractPhilPsy.mjs",
+    "import-philpsy": "node scripts/importPhilPsyBook.mjs",
+    "clean-perspsy": "node scripts/extractPersPsy.mjs",
+    "import-perspsy": "node scripts/importPersPsyBook.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "katex": "^0.16.22",
+    "lucide-react": "^0.511.0",
+    "multer": "^2.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "unpdf": "^1.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/katex": "^0.16.7",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

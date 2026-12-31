@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #faf8f4;
+  --bg-card: #ffffff;
+  --bg-subtle: #f2eee6;
+  --bg-sidebar: #f4f0e8;
+  --text-primary: #1c1b18;
+  --text-secondary: #59554d;
+  --text-muted: #827c71;
+  --border: #e5dfd2;
+  --border-strong: #d4ccbc;
+  --accent: #1f5e5b;
+  --accent-hover: #174947;
+  --accent-soft: #e6f0ef;
+  --accent-text: #ffffff;
+  --warm: #c45b3b;
+  --warm-soft: #faede8;
+  --success: #256f49;
+  --success-soft: #e8f4ed;
+  --danger: #b43c3c;
+  --danger-soft: #faeaea;
+  --lecture: #3b4f9a;
+  --lecture-soft: #eef1fb;
+  --calm: #466b5c;
+  --calm-soft: #eef4f0;
+  --calm-border: rgba(70, 107, 92, 0.24);
+  --math-bg: #f3f7f6;
+  --math-inline-bg: rgba(31, 94, 91, 0.068);
+  --exam-term-bg: rgba(31, 94, 91, 0.065);
+  --exam-term-hover: rgba(31, 94, 91, 0.14);
+  --exam-term-text: var(--text-primary);
+  --exam-term-border: rgba(31, 94, 91, 0.32);
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 20px rgba(28, 27, 24, 0.03);
+}
+
+[data-theme="dark"] {
+  --bg-page: #141413;
+  --bg-card: #1d1c1a;
+  --bg-subtle: #272521;
+  --bg-sidebar: #181715;
+  --text-primary: #f2eee7;
+  --text-secondary: #bfb8ab;
+  --text-muted: #8c867a;
+  --border: #2f2d28;
+  --border-strong: #423f38;
+  --accent: #4aa39e;
+  --accent-hover: #5db5b0;
+  --accent-soft: #1a2e2d;
+  --accent-text: #0f1615;
+  --warm: #e07b5c;
+  --warm-soft: #31201a;
+  --success: #52b788;
+  --success-soft: #182b21;
+  --danger: #e07070;
+  --danger-soft: #2e1919;
+  --lecture: #8aa2f7;
+  --lecture-soft: #1d233a;
+  --calm: #8ab8a4;
+  --calm-soft: #1a2621;
+  --calm-border: rgba(138, 184, 164, 0.28);
+  --math-bg: #222827;
+  --math-inline-bg: rgba(74, 163, 158, 0.13);
+  --exam-term-bg: rgba(74, 163, 158, 0.12);
+  --exam-term-hover: rgba(74, 163, 158, 0.22);
+  --exam-term-text: var(--text-primary);
+  --exam-term-border: rgba(74, 163, 158, 0.4);
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-display {
+    font-family: 'Newsreader', Georgia, Cambria, serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.paper-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.katex-display {
+  margin: 0.25rem 0 !important;
+}
+
+.math-block-anchor {
+  background: var(--math-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+  padding: 0.85rem 1.15rem;
+  margin: 0.85rem 0;
+  overflow-x: auto;
+}
+
+.math-inline-anchor {
+  display: inline-block;
+  background: var(--math-inline-bg);
+  padding: 0.06rem 0.3rem;
+  margin: 0.03rem 0.04rem;
+  border-radius: 0.3rem;
+  line-height: 1.25;
+  vertical-align: baseline;
+}
+
+.exam-term-chip {
+  background: var(--exam-term-bg);
+  color: var(--exam-term-text);
+  border-bottom: 1.5px dotted var(--exam-term-border);
+  padding: 0.04rem 0.28rem;
+  margin: 0 0.03rem;
+  border-radius: 0.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.exam-term-chip:hover {
+  background: var(--exam-term-hover);
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
+}
+.exam-term-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Smooth custom range inputs */
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+/* Flip card 3D helpers */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
